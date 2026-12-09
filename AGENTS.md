@@ -1,5 +1,7 @@
 # Repository Guidelines
 
+Write comments in English.
+
 ## Project Structure
 
 * `README.md` Project description, DoD and requirements
@@ -20,8 +22,10 @@
 ## Build and Local Development
 
 Use Go 1.26. Go module commands need the module file, and builds or tests that compile `migration` also need a matching SQL file.
+Use `Gin` as web framework for Server app. Use `zap` as logger package.
+If You are working in Windows use WSL as base terminal.
 
-* `docker compose up -d` starts the local dependencies. `docker compose down` stops them.
+* `sudo docker compose up` starts the local dependencies(Postgresql). `docker compose down` stops them.
 * `go mod download` fetches module dependencies. `go build ./...` compiles all packages.
 * `go run ./cmd/server` and `go run ./cmd/cli` execute the respective entry points once the module is in place.
 
@@ -33,4 +37,9 @@ Run `gofmt` on changed Go files. Follow `.editorconfig` with tabs for Go indenta
 
 ## Testing
 
-Use Go’s standard `testing` package with `*_test.go` files and `TestXxx` functions. Don't use table-driven tests. Run `go test -race -covermode=atomic -coverprofile=coverage.out ./...` to match CI. `mock/` should be excluded from coverage. Review per-function coverage with `go tool cover -func=coverage.out`. CI uploads the coverage report and defines no minimum threshold.
+Use Go’s standard `testing` package with `*_test.go` files and `TestXxx` functions. Don't use table-driven tests. Run `go test -race -covermode=atomic -coverprofile=coverage.out ./...` to match CI. `mock/` should be excluded from coverage. Review per-function coverage with `go tool cover -func=coverage.out`. CI uploads the coverage report and defines no minimum threshold. Use `testify` library  for testing
+
+## External API
+
+External API should be called as an abstraction.
+LLM and Speech-to-Text APIs are OpenAI-compatible.

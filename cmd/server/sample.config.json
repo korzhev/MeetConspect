@@ -1,31 +1,20 @@
 {
-    "server_address": ":3000",
-    "db_dsn": "postgres://user:pass@localhost:5432/uillmcompare?sslmode=disable",
-    "log_level": "info",
-    "s3": {
-        "endpoint": "localhost:9000",
-        "access_key_id":"minio",
-        "secret_access_key":"password",
-        "region":"us-east-1",
-        "bucket":"images",
-        "use_ssl":false
-    },
-    "kafka": {
-        "broker": "localhost:9092",
-        "topic": "jobs",
-        "partitions": 1,
-        "replication": 1
-    },
-    "llm": {
-        "provider": "local",
-        "url": "http://127.0.0.1:1234",
-        "model": "qwen/qwen3.8-27b",
-        "token": "sk-lm-*******",
-        "timeout": 60
-    },
-    "s2t": {
-        "provider": "local",
-        "url": "http://127.0.0.1:1234",
-        "timeout": 60
-    }
+	"server_address": "127.0.0.1:3000",
+	"db_dsn": "postgres://postgres:password@127.0.0.1:5432/meetconspect?sslmode=disable",
+	"log_level": "info",
+	"max_upload_bytes": 26214400,
+	"concurrent_uploads": 4,
+	"workers": 2,
+	"request_timeout_seconds": 90,
+	"drain_timeout_seconds": 20,
+	"finalization_timeout_seconds": 5,
+	"poll_interval_milliseconds": 500,
+	"llm": {
+		"provider": "mock",
+		"timeout": 60
+	},
+	"s2t": {
+		"provider": "mock",
+		"timeout": 60
+	}
 }
